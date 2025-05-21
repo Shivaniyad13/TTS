@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ambulance Location Sender</title>
+</head>
+<body>
+<h2>🚑 Ambulance Location Sending to Firebase...</h2>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+  <script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7MfTw5SXag0ICJNt5C4FsEJ18kPoAVok",
+    authDomain: "ambulance-tracker-f65dc.firebaseapp.com",
+    databaseURL: "https://ambulance-tracker-f65dc-default-rtdb.firebaseio.com",
+    projectId: "ambulance-tracker-f65dc",
+    storageBucket: "ambulance-tracker-f65dc.appspot.com",
+    messagingSenderId: "227863831915",
+    appId: "1:227863831915:web:a73b6ae9cdf5e11d0e812e",
+    measurementId: "G-QL5NTRRK3T"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+  var firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "your-app.firebaseapp.com",
+    databaseURL: "https://your-app.firebaseio.com",
+    projectId: "your-app",
+    storageBucket: "your-app.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+  firebase.initializeApp(firebaseConfig);
+
+  // 🔄 Update location to Firebase in real-time
+  navigator.geolocation.watchPosition((position) => {
+    firebase.database().ref("ambulance").set({
+      lat: position.coords.latitude,
+      lng: position.coords.longitude
+    });
+  }, () => {
+    alert("Location access denied!");
+  });
+</script>
+</body>
+</html>

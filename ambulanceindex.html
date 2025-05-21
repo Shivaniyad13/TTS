@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Track Ambulance</title>
+  <style>
+    #map {
+      height: 400px;
+      width: 90%;
+      margin: 20px auto;
+      border: 2px solid #ccc;
+    }
+    h2 { text-align: center; }
+  </style>
+</head>
+<body>
+<h2>📍 Real-Time Ambulance Tracking</h2>
+<div id="map"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7MfTw5SXag0ICJNt5C4FsEJ18kPoAVok",
+    authDomain: "ambulance-tracker-f65dc.firebaseapp.com",
+    databaseURL: "https://ambulance-tracker-f65dc-default-rtdb.firebaseio.com",
+    projectId: "ambulance-tracker-f65dc",
+    storageBucket: "ambulance-tracker-f65dc.appspot.com",
+    messagingSenderId: "227863831915",
+    appId: "1:227863831915:web:a73b6ae9cdf5e11d0e812e",
+    measurementId: "G-QL5NTRRK3T"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+<script>
+  var firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "your-app.firebaseapp.com",
+    databaseURL: "https://your-app.firebaseio.com",
+    projectId: "your-app",
+    storageBucket: "your-app.appspot.com",
+    messagingSenderId: "SENDER_ID",
+    appId: "APP_ID"
+  };
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+<script>
+  let map, marker;
+
+  function initMap() {
+    const defaultLocation = { lat: 26.8467, lng: 80.9462 };
+    map = new google.maps.Map(document.getElementById("map"), {
+      zoom: 15,
+      center: defaultLocation,
+    });
+
+    marker = new google.maps.Marker({
+      position: defaultLocation,
+      map: map,
+      title: "Ambulance"
+    });
+
+    // 🔁 Listen for updates from Firebase
+    firebase.database().ref("ambulance").on("value", (snapshot) => {
+      const data = snapshot.val();
+      if (data && data.lat && data.lng) {
+        const newPosition = { lat: data.lat, lng: data.lng };
+        marker.setPosition(newPosition);
+        map.setCenter(newPosition);
+      }
+    });
+  }
+</script>
+
+<!-- Load Google Maps API -->
+<script async
+  src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
+
+
+</script>
+</body>
+</html>
